@@ -3,6 +3,7 @@
 **Assessment MOB-020 (individual assignment)**: a standalone mobile prototype for a fictional client. It **shows the device's connectivity state** and **sends a mock request with retry**. All data is synthetic, there is no real backend, and nothing leaves the device.
 
 **Live web demo:** https://netpulse-bice.vercel.app (on a phone, use Expo Go for the native iOS / Android experience)
+**Device test recording (iPhone):** [docs/Mobile Screenrecording Test.mp4](docs/Mobile%20Screenrecording%20Test.mp4)
 
 Built with **React Native + Expo (SDK 58)**, **Expo Router** and **TypeScript**, with an iOS-style interface (Human Interface Guidelines colours, large titles, inset grouped lists, spring animations, haptics, automatic light/dark mode).
 
