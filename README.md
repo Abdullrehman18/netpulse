@@ -81,6 +81,7 @@ Settings and history are saved with **AsyncStorage** and restored at launch, so 
 
 ### Design and smoothness
 
+- Navigation uses Expo Router **native tabs** (a real `UITabBar`). On iOS 26 that is the system **Liquid Glass** tab bar, which floats, blurs and minimizes while you scroll down, with SF Symbol icons. Android shows a Material bottom bar, and web shows a floating pill.
 - iOS system colours with full dark-mode variants ([`src/theme.ts`](src/theme.ts)).
 - Animations run on the **native driver** where possible: pulse rings, a spring "pop" when the status changes, a press-scale on buttons, and fade-and-slide when cards appear.
 - Haptics fire on button presses, when connectivity changes and when a request succeeds.

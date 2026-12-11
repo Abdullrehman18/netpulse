@@ -18,7 +18,14 @@ export function Screen({ title, right, children }: { title: string; right?: Reac
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: t.bg }}
-      contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: 32, paddingHorizontal: 16 }}
+      // iOS: system insets content under the status bar and the floating glass tab bar.
+      // Web: native-tabs renders a floating pill at the top (ends at 64px), so clear it.
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={{
+        paddingTop: Platform.OS === 'ios' ? 12 : Platform.OS === 'web' ? 76 : insets.top + 12,
+        paddingBottom: 32,
+        paddingHorizontal: 16,
+      }}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
     >

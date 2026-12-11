@@ -1,35 +1,26 @@
-import { Tabs } from 'expo-router';
+import { NativeTabs } from 'expo-router/native-tabs';
 import { StatusBar } from 'expo-status-bar';
-import type { ColorValue } from 'react-native';
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { AppStateProvider } from '../state/AppState';
 import { useTheme } from '../theme';
 
-type IconName = keyof typeof Ionicons.glyphMap;
-
-// iOS convention: filled glyph when selected, outline otherwise.
-function TabIcon({ name, color, focused }: { name: IconName; color: ColorValue; focused: boolean }) {
-  return <Ionicons name={focused ? name : (`${name}-outline` as IconName)} size={25} color={color as string} />;
-}
-
+// Native UITabBar: on iOS 26 this is the system Liquid Glass tab bar (floating, blurred, shrinks on scroll).
 function TabsLayout() {
   const t = useTheme();
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        animation: 'shift',
-        tabBarActiveTintColor: t.blue,
-        tabBarInactiveTintColor: t.gray,
-        tabBarStyle: { backgroundColor: t.card, borderTopColor: t.separator },
-        tabBarLabelStyle: { fontSize: 10, fontWeight: '500' },
-        sceneStyle: { backgroundColor: t.bg },
-      }}
-    >
-      <Tabs.Screen name="index" options={{ title: 'Status', tabBarIcon: p => <TabIcon name="pulse" {...p} /> }} />
-      <Tabs.Screen name="activity" options={{ title: 'Activity', tabBarIcon: p => <TabIcon name="list" {...p} /> }} />
-      <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: p => <TabIcon name="settings" {...p} /> }} />
-    </Tabs>
+    <NativeTabs tintColor={t.blue} minimizeBehavior="onScrollDown">
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Icon sf="waveform.path.ecg" md="monitor_heart" />
+        <NativeTabs.Trigger.Label>Status</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="activity">
+        <NativeTabs.Trigger.Icon sf={{ default: 'list.bullet.rectangle', selected: 'list.bullet.rectangle.fill' }} md="list" />
+        <NativeTabs.Trigger.Label>Activity</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="settings">
+        <NativeTabs.Trigger.Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} md="settings" />
+        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
 
